@@ -4,10 +4,10 @@ PRODID:-//Thiep Cuoi//VI
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:db9efb83-ac91-4f0e-a836-59a717b235cd@chu-re.thiep-cuoi.example
-SEQUENCE:0
-DTSTAMP:20261228T124549Z
-DTSTART:20261227T103000Z
-SUMMARY:Tiệc cưới nhà trai · Công Minh
-LOCATION:Địa điểm sẽ được cập nhật
+SEQUENCE:1
+DTSTAMP:20261228T125520Z
+DTSTART:20270103T100000Z
+SUMMARY:Tiệc cưới nhà trai · Ngọc Quyên & Công Minh
+LOCATION:Thôn Văn Sơn\, xã Quảng Ngọc\, tỉnh Thanh Hóa
 END:VEVENT
 END:VCALENDAR
