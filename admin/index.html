@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="github-repository" content="quangnt2/quangnt2.github.io">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob: https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Quản trị thiệp cưới</title>
+  <link id="fonts" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css?v=637995520d">
+  <script src="admin.js?v=e8377e01dd" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap toolbar">
+      <a class="brand" href="./">Quản trị thiệp cưới</a>
+      <div class="actions">
+        <a class="button secondary" id="view-invitation" href="../" target="_blank" rel="noopener">Xem thiệp ↗</a>
+        <button class="button secondary" type="button" id="logout" hidden>Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="github-login" hidden>
+    <section class="panel login-panel">
+      <h1>Đăng nhập quản trị</h1>
+      <p>Tạo token GitHub, chọn riêng repo <strong id="github-repo-name"></strong> và cấp quyền <strong>Contents: Read and write</strong>.</p>
+      <p><a id="github-token-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Tạo token trên GitHub ↗</a></p>
+      <form class="grid">
+        <label>Token GitHub<input id="github-token" type="password" required autocomplete="off" spellcheck="false"></label>
+        <p id="login-status" role="status" aria-live="polite"></p>
+        <button class="button" type="submit">Mở trang chỉnh sửa</button>
+      </form>
+    </section>
+  </main>
+  <main class="wrap" id="editing" hidden>
+    <h1>Chỉnh sửa thiệp</h1>
+    <nav class="tabs" aria-label="Mục chỉnh sửa">
+      <a href="#noi-dung">Thông tin cưới</a>
+      <a href="#cai-dat-gia-dinh">Nhà trai · Nhà gái</a>
+      <a href="#cau-chuyen">Câu chuyện</a>
+      <a href="#hinh-anh">Hình ảnh</a>
+      <a href="#cai-dat-qua-cuoi">Quà cưới</a>
+    </nav>
+    <form id="editor">
+      <fieldset disabled>
+        <section class="panel" id="noi-dung">
+          <h2>Thông tin cưới</h2>
+          <div class="grid two">
+            <label>Cô dâu<input name="bride" required maxlength="70"></label>
+            <label>Chú rể<input name="groom" required maxlength="70"></label>
+            <label>Ngày cưới<input type="date" name="date" required min="1900-01-01" max="2100-12-31"></label>
+            <label>Giờ đón khách<input type="time" name="time" required></label>
+            <label>Địa điểm<input name="venue" required maxlength="150"></label>
+            <label>Địa chỉ<input name="address" maxlength="200"></label>
+            <label class="wide">Link bản đồ (tùy chọn)<input type="url" name="map" placeholder="https://maps.app.goo.gl/…"></label>
+            <label class="wide">Lời mời<textarea name="invitation" required maxlength="2500" rows="4"></textarea></label>
+            <label class="wide">Lời cảm ơn<textarea name="thanks" required maxlength="1500" rows="3"></textarea></label>
+          </div>
+          <h3>Lịch trình buổi tiệc</h3>
+          <div id="schedule"></div>
+        </section>
+        <section class="panel" id="cai-dat-gia-dinh">
+          <h2>Thông tin hai gia đình</h2>
+          <div class="grid two">
+            <section class="family-editor grid">
+              <h3>Nhà trai</h3>
+              <label>Họ tên cha<input name="groomFather" maxlength="100" data-family-input></label>
+              <label>Họ tên mẹ<input name="groomMother" maxlength="100" data-family-input></label>
+              <label>Địa chỉ hoặc quê quán<input name="groomHometown" maxlength="200" data-family-input></label>
+            </section>
+            <section class="family-editor grid">
+              <h3>Nhà gái</h3>
+              <label>Họ tên cha<input name="brideFather" maxlength="100" data-family-input></label>
+              <label>Họ tên mẹ<input name="brideMother" maxlength="100" data-family-input></label>
+              <label>Địa chỉ hoặc quê quán<input name="brideHometown" maxlength="200" data-family-input></label>
+            </section>
+          </div>
+          <template id="family-section-template">
+            <section class="families" id="hai-gia-dinh" aria-labelledby="family-title" hidden>
+              <div class="wrap">
+                <h2 id="family-title">Thông tin hai gia đình</h2>
+                <div class="family-grid">
+                  <section class="family-side" aria-labelledby="groom-family-title" hidden>
+                    <h3 id="groom-family-title" class="eyebrow">Nhà trai</h3>
+                    <p class="family-parent" hidden>Ông <span data-family-field="groomFather"></span></p>
+                    <p class="family-parent" hidden>Bà <span data-family-field="groomMother"></span></p>
+                    <p class="family-hometown" hidden><span data-family-field="groomHometown"></span></p>
+                  </section>
+                  <section class="family-side" aria-labelledby="bride-family-title" hidden>
+                    <h3 id="bride-family-title" class="eyebrow">Nhà gái</h3>
+                    <p class="family-parent" hidden>Ông <span data-family-field="brideFather"></span></p>
+                    <p class="family-parent" hidden>Bà <span data-family-field="brideMother"></span></p>
+                    <p class="family-hometown" hidden><span data-family-field="brideHometown"></span></p>
+                  </section>
+                </div>
+              </div>
+            </section>
+          </template>
+        </section>
+        <section class="panel" id="cau-chuyen">
+          <h2>Câu chuyện</h2>
+          <label>Tiêu đề câu chuyện<textarea name="story" required maxlength="150" rows="2"></textarea></label>
+          <div id="milestones" class="grid three"></div>
+          <label>Tiêu đề album<textarea name="album" required maxlength="150" rows="2"></textarea></label>
+        </section>
+        <section class="panel" id="hinh-anh">
+          <h2>Hình ảnh</h2>
+          <p>Chọn ảnh mới ở từng vị trí. Ảnh dùng ở nhiều nơi sẽ được cập nhật cùng lúc.</p>
+          <div id="photos" class="grid photos"></div>
+        </section>
+        <section class="panel" id="cai-dat-qua-cuoi">
+          <h2>Quà cưới</h2>
+          <p>Tải ảnh QR nhận tiền mừng từ ứng dụng ngân hàng. Bro có thể điền thêm thông tin chuyển khoản để khách kiểm tra người nhận.</p>
+          <div class="grid two" id="gift-editors"></div>
+          <template id="gift-editor-template">
+            <section class="gift-editor grid">
+              <h3></h3>
+              <label>Ảnh QR nhận quà<input type="file" accept="image/png,image/jpeg,image/webp,.png,.jpeg,.jpg,.webp"></label>
+              <div class="qr-preview" hidden>
+                <img alt="Xem trước mã QR nhận quà">
+                <button class="button secondary" type="button">Gỡ ảnh QR</button>
+              </div>
+              <p class="qr-feedback" role="status"></p>
+              <label>Ngân hàng<input data-gift-input="bank" maxlength="100"></label>
+              <label>Chủ tài khoản<input data-gift-input="owner" maxlength="120"></label>
+              <label>Số tài khoản<input data-gift-input="account" maxlength="40" inputmode="numeric" autocomplete="off"></label>
+            </section>
+          </template>
+          <template id="gift-box-template">
+            <details class="gift-box">
+              <summary class="gift-toggle">
+                <span class="gift-art" aria-hidden="true"><span class="gift-base"></span><span class="gift-lid"></span></span>
+                <span class="gift-open-label">Mở hộp quà</span>
+                <span class="gift-close-label">Đóng hộp quà</span>
+              </summary>
+              <p class="gift-empty">Mã QR mừng cưới sẽ được cập nhật.</p>
+            </details>
+          </template>
+          <label>Lời nhắn trên thiệp<textarea name="giftMessage" maxlength="450" rows="2"></textarea></label>
+          <label class="check"><input type="checkbox" name="giftVisible"> Hiện hộp quà mừng trên thiệp</label>
+          <p class="qr-feedback">Thiệp chỉ hiển thị người đã có ảnh QR. Tắt mục rồi lưu sẽ gỡ cả hai mã QR và thông tin chuyển khoản.</p>
+        </section>
+        <footer class="save-bar">
+          <div class="wrap">
+            <p id="status" role="status" aria-live="polite"></p>
+            <div class="actions">
+              <button type="submit" class="button">Lưu trên máy</button>
+              <button id="publish" type="button" class="button secondary" disabled>Cập nhật link khách</button>
+              <a class="button secondary" id="download" href="/download">Tải ZIP</a>
+            </div>
+          </div>
+        </footer>
+      </fieldset>
+    </form>
+    <dialog id="publish-dialog">
+      <form method="dialog">
+        <h2>Cập nhật link khách</h2>
+        <p>Mọi người có link sẽ xem được ảnh và nội dung trong bản đã lưu.</p>
+        <p class="gift-disclosure" hidden>Mã QR và thông tin chuyển khoản cũng sẽ hiển thị ở cuối thiệp.</p>
+        <div class="actions">
+          <button class="button secondary" value="cancel" autofocus>Quay lại</button>
+          <button class="button" value="publish">Cập nhật link</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
