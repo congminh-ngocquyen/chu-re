@@ -421,10 +421,12 @@ function buildInvitation(cover, details) {
   const [yyyy, mm, dd] = date.split("-");
   coverDate.replaceChildren(dd + " ", cover.createElement("i"), " " + mm + " ", cover.createElement("i"), " " + yyyy);
   const monogram = details.querySelector(".monogram");
-  const initial = (name) => Array.from(name.split(/\s+/).pop())[0].toLocaleUpperCase("vi");
-  const ampersand = details.createElement("span");
-  ampersand.textContent = "&";
-  monogram.replaceChildren(initial(bride) + " ", ampersand, " " + initial(groom));
+  if (!monogram.hasAttribute("data-fixed-monogram")) {
+    const initial = (name) => Array.from(name.split(/\s+/).pop())[0].toLocaleUpperCase("vi");
+    const ampersand = details.createElement("span");
+    ampersand.textContent = "&";
+    monogram.replaceChildren(initial(bride) + " ", ampersand, " " + initial(groom));
+  }
   details.querySelectorAll(".signature").forEach((el) => { el.textContent = pair; });
   const invitation = value("invitation");
   details.querySelector("#loi-moi h2 + p").textContent = invitation === details.querySelector("#loi-moi h2 + p").textContent.trim()
