@@ -4,9 +4,9 @@ PRODID:-//Thiep Cuoi//VI
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:db9efb83-ac91-4f0e-a836-59a717b235cd@chu-re.thiep-cuoi.example
-SEQUENCE:4
-DTSTAMP:20261228T130846Z
-DTSTART:20270103T100000Z
+SEQUENCE:5
+DTSTAMP:20261229T004745Z
+DTSTART:20270103T020000Z
 SUMMARY:Tiệc cưới nhà trai · Ngọc Quyên & Công Minh
 LOCATION:Tại nhà chúng mình\, Thôn Văn Sơn\, xã Quảng Ngọc\, t
  ỉnh Thanh Hóa
